@@ -1,0 +1,15 @@
+# Keep local project source folders (and embedded .git / client data) out of the public portfolio repo
+/BicutanAutoExchange/
+/Projects/
+
+# Environment & secrets
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

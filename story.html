@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="How I Learned to Be a Developer — The developer journey of Jhon Jellar behind JayTech Digital Creations." />
+  <title>My Story | JayTech Digital Creations</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16' shape-rendering='crispEdges'%3E%3Crect width='18' height='16' rx='3' fill='%2305020d'/%3E%3Cg transform='translate(1 1)'%3E%3Cpath d='M3 1H8V2H9V6H7V3H4V13H2V2H3V1Z' fill='%23ffffff'/%3E%3Cpath d='M3 1H8V2H9V6H7V3H4V13H2V2H3V1Z' transform='rotate(180 8 7)' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Prevent flash of wrong theme (default to dark for cosmic starfield) -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      if (saved !== 'light') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --cursor-x: 50vw;
+      --cursor-y: 30vh;
+    }
+
+    #cursor-glow {
+      background: radial-gradient(
+        520px circle at var(--cursor-x) var(--cursor-y),
+        rgba(124, 58, 237, 0.08),
+        rgba(99, 102, 241, 0.03) 40%,
+        transparent 72%
+      );
+      transition: opacity 0.35s ease;
+    }
+
+    .dark #cursor-glow {
+      background: radial-gradient(
+        560px circle at var(--cursor-x) var(--cursor-y),
+        rgba(168, 85, 247, 0.2),
+        rgba(99, 102, 241, 0.09) 38%,
+        transparent 72%
+      );
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Global Custom Cosmic Scrollbars (Vertical & Horizontal) */
+    *::-webkit-scrollbar {
+      width: 7px;
+      height: 6px;
+    }
+
+    *::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 9999px;
+    }
+
+    .dark *::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    html::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    html::-webkit-scrollbar-track {
+      background: #f8fafc;
+      border-radius: 0;
+    }
+
+    html.dark::-webkit-scrollbar-track {
+      background: #05020d;
+      border-radius: 0;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+      transition: background 0.2s ease;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(124, 58, 237, 0.65);
+    }
+
+    .dark *::-webkit-scrollbar-thumb,
+    html.dark::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.48), rgba(99, 102, 241, 0.48));
+      border-radius: 9999px;
+    }
+
+    .dark *::-webkit-scrollbar-thumb:hover,
+    html.dark::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.82), rgba(129, 140, 248, 0.82));
+    }
+
+    .dark *::-webkit-scrollbar-thumb:active,
+    html.dark::-webkit-scrollbar-thumb:active {
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.95), rgba(129, 140, 248, 0.95));
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+      }
+
+      .dark,
+      .dark * {
+        scrollbar-color: rgba(168, 85, 247, 0.5) #05020d;
+      }
+    }
+
+    /* Ambient Sound Equalizer Toggle Animation */
+    @keyframes eqBarWave {
+      0%, 100% {
+        transform: scaleY(0.35);
+      }
+      50% {
+        transform: scaleY(1);
+      }
+    }
+
+    #sound-toggle .sound-icon-playing,
+    #sound-toggle .sound-icon-armed {
+      display: none;
+    }
+
+    #sound-toggle.is-playing .sound-icon-muted,
+    #sound-toggle.is-playing .sound-icon-armed {
+      display: none;
+    }
+
+    #sound-toggle.is-playing .sound-icon-playing {
+      display: inline-flex;
+    }
+
+    #sound-toggle.is-playing {
+      border-color: rgba(168, 85, 247, 0.45);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.18);
+    }
+
+    #sound-toggle.is-armed .sound-icon-muted {
+      display: none;
+    }
+
+    #sound-toggle.is-armed .sound-icon-armed {
+      display: inline-flex;
+    }
+
+    #sound-toggle .eq-bar {
+      transform-origin: bottom;
+      animation: eqBarWave 1.15s ease-in-out infinite;
+    }
+
+    #sound-toggle .eq-bar:nth-child(2) {
+      animation-delay: 0.22s;
+      animation-duration: 0.95s;
+    }
+
+    #sound-toggle .eq-bar:nth-child(3) {
+      animation-delay: 0.42s;
+      animation-duration: 1.25s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-[#05020d] dark:text-slate-100 font-mono antialiased selection:bg-purple-500/25 selection:text-purple-700 dark:selection:text-purple-100 transition-colors duration-300">
+
+  <!-- Ambient Cosmic Background: Interactive Starfield & Cursor Spotlight -->
+  <canvas id="starfield" aria-hidden="true"
+    class="fixed inset-0 z-0 pointer-events-none hidden dark:block"></canvas>
+  <div id="cursor-glow" aria-hidden="true"
+    class="fixed inset-0 z-0 pointer-events-none opacity-80"></div>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/80 dark:bg-[#05020d]/80 backdrop-blur-md border-b border-slate-200/70 dark:border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Pixel JJ + Mono Brand Wordmark -->
+      <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Back to JayTech Portfolio">
+        <svg class="w-9 h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 16 14" fill="none" shape-rendering="crispEdges" aria-hidden="true">
+          <path class="fill-slate-900 dark:fill-white" d="M3 1H8V2H9V6H7V3H4V13H2V2H3V1Z" />
+          <path class="fill-slate-900 dark:fill-white" d="M3 1H8V2H9V6H7V3H4V13H2V2H3V1Z" transform="rotate(180 8 7)" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-mono font-extrabold text-sm sm:text-base tracking-[0.16em] text-slate-900 dark:text-white">
+            JAYTECH
+          </span>
+          <span class="font-mono text-[7px] sm:text-[8px] tracking-[0.28em] text-slate-600 dark:text-white/80 uppercase mt-1">
+            Digital Creations
+          </span>
+        </div>
+      </a>
+
+      <!-- Right Controls: Back to Portfolio + Theme Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="index.html#about"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-white/20 bg-white/70 dark:bg-white/5 hover:border-slate-900 dark:hover:border-white text-xs font-semibold text-slate-800 dark:text-white transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+          </svg>
+          <span>Back to Portfolio</span>
+        </a>
+
+        <button id="sound-toggle" type="button" aria-label="Toggle ambient background sound" aria-pressed="false"
+          title="Ambient Sound"
+          class="relative inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-white/15 bg-white/80 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+          <span class="sound-icon-playing items-end gap-[2.5px] h-3.5" aria-hidden="true">
+            <span class="eq-bar w-[2.5px] h-3.5 rounded-full bg-purple-600 dark:bg-purple-400"></span>
+            <span class="eq-bar w-[2.5px] h-3.5 rounded-full bg-purple-600 dark:bg-purple-400"></span>
+            <span class="eq-bar w-[2.5px] h-3.5 rounded-full bg-purple-600 dark:bg-purple-400"></span>
+          </span>
+          <span class="sound-icon-armed items-center justify-center" aria-hidden="true">
+            <svg class="w-4 h-4 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
+            </svg>
+            <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+          </span>
+          <svg class="sound-icon-muted w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-white/15 bg-white/80 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN STORY CONTENT ================= -->
+  <main class="relative z-10 pt-28 pb-20 sm:pt-36 sm:pb-28">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Story Hero Intro -->
+      <section class="reveal grid grid-cols-1 sm:grid-cols-12 gap-8 items-center mb-16 sm:mb-20">
+        <div class="sm:col-span-4 flex justify-center sm:justify-start">
+          <div class="w-48 sm:w-56">
+            <img id="story-pixel-avatar" src="assets/jaytech-ai-talk.png?v=2" alt="Jhon Jellar 2D pixel portrait"
+              class="w-full h-auto block drop-shadow-[0_14px_28px_rgba(88,28,135,0.35)]"
+              style="image-rendering: pixelated; -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%); mask-image: linear-gradient(to bottom, black 80%, transparent 100%);" />
+          </div>
+        </div>
+
+        <div class="sm:col-span-8">
+          <p class="text-xs uppercase tracking-[0.26em] text-purple-600 dark:text-purple-400 font-semibold mb-2.5">
+            // Origin Story
+          </p>
+          <h1
+            class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] bg-gradient-to-r from-slate-900 via-purple-800 to-indigo-700 dark:from-white dark:via-purple-100 dark:to-purple-400 bg-clip-text text-transparent">
+            How I Learned to Be a Developer
+          </h1>
+          <p class="mt-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            My journey into programming didn&rsquo;t start in a classroom &mdash; it started with pure curiosity every
+            time I played a video game and wondered,
+            <strong class="text-slate-900 dark:text-white">&ldquo;How did someone actually build this?&rdquo;</strong>
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2 text-[11px]">
+            <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-white/15 bg-white/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200">
+              Jhon Jellar
+            </span>
+            <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-white/15 bg-white/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200">
+              2D Game &amp; Full-Stack Dev
+            </span>
+            <span class="px-3 py-1 rounded-full border border-slate-200 dark:border-white/15 bg-white/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200">
+              4+ Shipped Builds
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full 5-Chapter Coding Journey Timeline -->
+      <section aria-label="My Coding Journey Timeline">
+        <ol class="relative border-l border-purple-500/35 ml-3 space-y-10 sm:space-y-12">
+
+          <!-- Chapter 01 -->
+          <li class="reveal pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[6px] top-6 w-3 h-3 rounded-full bg-purple-500 ring-4 ring-slate-50 dark:ring-[#05020d]" aria-hidden="true"></span>
+            <article class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0d071c]/75 backdrop-blur-md p-6 sm:p-8 shadow-sm">
+              <p class="text-[11px] uppercase tracking-[0.22em] text-purple-600 dark:text-purple-400 font-bold">
+                Chapter 01 &bull; The Spark
+              </p>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
+                From Player to Curious Builder
+              </h2>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed text-justify">
+                Growing up playing mobile and PC games, I wasn&rsquo;t just hooked on winning matches &mdash; I kept
+                noticing the tiny mechanics, menus, sound cues, and UI details that made a game feel alive. That
+                curiosity pushed me into tech in college with one clear goal: stop being just a user of software and
+                games, and learn how to build my own from scratch.
+              </p>
+            </article>
+          </li>
+
+          <!-- Chapter 02 -->
+          <li class="reveal pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[6px] top-6 w-3 h-3 rounded-full bg-indigo-500 ring-4 ring-slate-50 dark:ring-[#05020d]" aria-hidden="true"></span>
+            <article class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0d071c]/75 backdrop-blur-md p-6 sm:p-8 shadow-sm">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <p class="text-[11px] uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-400 font-bold">
+                    Chapter 02 &bull; 1st Year College (May 2024)
+                  </p>
+                  <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
+                    First Full-Stack Web App &mdash; Glimmer Mindcare Clinic
+                  </h2>
+                  <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed text-justify">
+                    Everything clicked when I wrote my first real backend using <strong class="text-slate-900 dark:text-white">PHP, MySQL, JavaScript, and Bootstrap</strong>.
+                    Helping build a mental health clinic scheduling platform &mdash; complete with a PHQ-9 self-assessment,
+                    FullCalendar appointment booking, GCash payment tracking, and admin approvals &mdash; showed me how
+                    lines of code can directly solve real human problems.
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-1.5 text-[10px]">
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">PHP</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">MySQL</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">JavaScript</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">FullCalendar</span>
+                  </div>
+                </div>
+                <div class="md:col-span-5">
+                  <a href="index.html#project-glimmer" class="block rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-[#FEFFF9] hover:border-purple-400/60 transition-colors">
+                    <img src="assets/projects/glimmer/Assessment%20Test.png" alt="Glimmer Mindcare Clinic screenshot"
+                      class="w-full h-36 sm:h-40 object-cover object-top" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Chapter 03 -->
+          <li class="reveal pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[6px] top-6 w-3 h-3 rounded-full bg-sky-500 ring-4 ring-slate-50 dark:ring-[#05020d]" aria-hidden="true"></span>
+            <article class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0d071c]/75 backdrop-blur-md p-6 sm:p-8 shadow-sm">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <p class="text-[11px] uppercase tracking-[0.22em] text-sky-600 dark:text-sky-400 font-bold">
+                    Chapter 03 &bull; 2nd Year College (Nov 2024)
+                  </p>
+                  <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
+                    Mastering C# &amp; OOP &mdash; Meanne&rsquo;s Appliances POS
+                  </h2>
+                  <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed text-justify">
+                    In my second year, I dove deep into <strong class="text-slate-900 dark:text-white">C#, WinForms, Object-Oriented Programming, and SQL Server</strong>.
+                    Developing role-based Admin and Cashier dashboards, inventory CRUD, and transaction workflows taught
+                    me how to organize larger codebases cleanly, handle database reliability, and stay calm while
+                    debugging tricky runtime bugs.
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-1.5 text-[10px]">
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">C#</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">WinForms</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">SQL Server</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">OOP</span>
+                  </div>
+                </div>
+                <div class="md:col-span-5">
+                  <a href="index.html#project-pos" class="block rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-950 hover:border-purple-400/60 transition-colors">
+                    <img src="assets/projects/pos/Meannes%20Background.png" alt="Meanne's Appliances POS preview"
+                      class="w-full h-36 sm:h-40 object-cover" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Chapter 04 -->
+          <li class="reveal pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[6px] top-6 w-3 h-3 rounded-full bg-pink-500 ring-4 ring-slate-50 dark:ring-[#05020d]" aria-hidden="true"></span>
+            <article class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0d071c]/75 backdrop-blur-md p-6 sm:p-8 shadow-sm">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <p class="text-[11px] uppercase tracking-[0.22em] text-pink-600 dark:text-pink-400 font-bold">
+                    Chapter 04 &bull; 3rd Year College (Mar 2026)
+                  </p>
+                  <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
+                    Bringing 2D Games to Life &mdash; Echoes of Her Lullaby
+                  </h2>
+                  <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed text-justify">
+                    Everything came full circle when I brought my C# experience into <strong class="text-slate-900 dark:text-white">Unity and Aseprite</strong>
+                    to develop a 2D mobile escape room horror game with my team. Coding atmospheric lighting, clue
+                    inventories, enemy encounters, and mobile touch controls proved to me that I love crafting interactive
+                    worlds players can genuinely feel.
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-1.5 text-[10px]">
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">Unity</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">C#</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">Aseprite</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">Mobile 2D</span>
+                  </div>
+                </div>
+                <div class="md:col-span-5">
+                  <a href="index.html#project-echoes" class="block rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-950 hover:border-purple-400/60 transition-colors">
+                    <img src="assets/projects/echoes/Echoes%20of%20Her%20Lullaby%20Main%20Menu%20Image.jpg" alt="Echoes of Her Lullaby preview"
+                      class="w-full h-36 sm:h-40 object-cover" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- Chapter 05 -->
+          <li class="reveal pl-7 sm:pl-9 relative">
+            <span class="absolute -left-[6px] top-6 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-slate-50 dark:ring-[#05020d]" aria-hidden="true"></span>
+            <article class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0d071c]/75 backdrop-blur-md p-6 sm:p-8 shadow-sm">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7">
+                  <p class="text-[11px] uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400 font-bold">
+                    Chapter 05 &bull; Today (Dec 2026 &amp; Beyond)
+                  </p>
+                  <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1.5">
+                    JayTech Digital Creations &amp; Real-World Builds
+                  </h2>
+                  <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed text-justify">
+                    Today, under <strong class="text-slate-900 dark:text-white">JayTech Digital Creations</strong>, I ship
+                    complete end-to-end systems for real businesses &mdash; like <strong class="text-slate-900 dark:text-white">Bicutan Auto Exchange Carwash &amp; Detailing</strong>
+                    powered by Node.js and Supabase &mdash; while continuing to build 2D games and create Wild Rift
+                    gameplay highlights on TikTok. Every project teaches me something new, and I&rsquo;m just getting
+                    started.
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-1.5 text-[10px]">
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">Node.js</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">JavaScript</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">Supabase</span>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10">Full-Stack</span>
+                  </div>
+                </div>
+                <div class="md:col-span-5">
+                  <a href="index.html#project-bicutan" class="block rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-950 hover:border-purple-400/60 transition-colors">
+                    <img src="assets/projects/bicutan/Screenshot%202026-12-08%20041541.png" alt="Bicutan Auto Exchange preview"
+                      class="w-full h-36 sm:h-40 object-cover object-top" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+        </ol>
+      </section>
+
+      <!-- Beyond Code: Redesigned TikTok Creator Showcase -->
+      <section id="content-creation" class="reveal mt-16">
+        <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-[#0b0618]/85 backdrop-blur-xl shadow-2xl shadow-purple-950/30 p-6 sm:p-8 lg:p-10">
+          <!-- Subtle TikTok Cyan & Rose-Pink Ambient Glows -->
+          <div aria-hidden="true"
+            class="pointer-events-none absolute -top-20 -right-16 w-64 h-64 rounded-full bg-[#fe2c55]/15 blur-3xl"></div>
+          <div aria-hidden="true"
+            class="pointer-events-none absolute -bottom-20 -left-16 w-64 h-64 rounded-full bg-[#25f4ee]/12 blur-3xl"></div>
+
+          <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <!-- Left: Story & Tags -->
+            <div class="md:col-span-7">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200 dark:border-white/15 bg-slate-100/80 dark:bg-white/[0.04] text-[10px] uppercase tracking-[0.2em] font-semibold mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#25f4ee] shadow-[0_0_8px_#25f4ee]"></span>
+                <span class="text-purple-600 dark:text-purple-300">Beyond Code</span>
+                <span class="text-slate-300 dark:text-white/25">&bull;</span>
+                <span class="text-slate-600 dark:text-slate-300">TikTok Creator</span>
+              </div>
+
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Gaming Content
+                <span class="bg-gradient-to-r from-[#25f4ee] via-purple-400 to-[#fe2c55] bg-clip-text text-transparent">
+                  Creation
+                </span>
+              </h2>
+
+              <p class="mt-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed text-justify">
+                Outside of building games and full-stack web apps, I create short-form
+                <strong class="text-slate-900 dark:text-white">League of Legends: Wild Rift</strong> gameplay videos on
+                TikTok &mdash; editing clutch outplays, syncing beats and pacing clips, and connecting with fellow mobile
+                gamers.
+              </p>
+
+              <!-- Styled Feature Pills -->
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#25f4ee]"></span>
+                  Wild Rift
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#fe2c55]"></span>
+                  Clutch Highlights
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                  Short-Form Edits
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  Video Pacing
+                </span>
+              </div>
+            </div>
+
+            <!-- Right: Stylized Creator Profile & Reel Card -->
+            <div class="md:col-span-5">
+              <div class="rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-50/90 dark:bg-[#070312]/90 p-4 sm:p-5 shadow-xl">
+                <!-- Creator Profile Row -->
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-full p-[2px] bg-gradient-to-tr from-[#25f4ee] via-purple-500 to-[#fe2c55] shrink-0">
+                      <div class="w-full h-full rounded-full bg-[#0d071c] overflow-hidden flex items-center justify-center">
+                        <img src="assets/jaytech-ai-excited.png?v=3" alt="@aoshi9115 pixel avatar"
+                          class="w-full h-full object-contain" style="image-rendering: pixelated;" />
+                      </div>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">@aoshi9115</p>
+                      <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Wild Rift &bull; Gaming Clips</p>
+                    </div>
+                  </div>
+                  <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white/10 text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.7a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.13z" />
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Stylized Featured Reel Strip -->
+                <div class="mt-4 rounded-xl border border-slate-200 dark:border-white/10 bg-gradient-to-br from-[#160b2e] via-[#0e071f] to-[#1c0921] p-3.5 text-white">
+                  <div class="flex items-center justify-between gap-2 text-[10px] text-slate-300">
+                    <span class="inline-flex items-center gap-1.5 font-semibold text-[#25f4ee]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#fe2c55]"></span>
+                      FEATURED CLIPS
+                    </span>
+                    <span class="text-slate-400">9:16 REELS</span>
+                  </div>
+                  <p class="mt-2 text-xs font-bold text-white">
+                    League of Legends: Wild Rift
+                  </p>
+                  <p class="mt-0.5 text-[11px] text-slate-400">
+                    Clutch plays, fast cuts &amp; hype highlights
+                  </p>
+                </div>
+
+                <!-- Watch on TikTok CTA -->
+                <a href="https://www.tiktok.com/@aoshi9115" target="_blank" rel="noopener noreferrer"
+                  class="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-bold hover:shadow-[0_0_24px_rgba(254,44,85,0.35)] hover:-translate-y-0.5 transition-all">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.7a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.13z" />
+                  </svg>
+                  Watch on TikTok &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Call-to-Action -->
+      <section class="reveal mt-16 text-center rounded-2xl border border-slate-200 dark:border-white/10 bg-white/85 dark:bg-[#0d071c]/75 backdrop-blur-md p-8 sm:p-10">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+          Want to see what I&rsquo;ve built or collaborate?
+        </h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-lg mx-auto">
+          Head back to my main portfolio to explore all project galleries, try Ask JayTech AI, or send me a message directly.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a href="index.html#projects"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold transition-all shadow-sm">
+            Explore My Projects &rarr;
+          </a>
+          <a href="index.html#contact"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent border border-slate-900/50 dark:border-white/75 text-slate-900 dark:text-white hover:bg-slate-900/5 dark:hover:bg-white/10 text-xs sm:text-sm font-semibold transition-all">
+            Get in Touch
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="relative z-10 py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="current-year"></span> Jhon Jellar &mdash; JayTech Digital Creations.</p>
+      <a href="index.html" class="hover:text-slate-900 dark:hover:text-white transition-colors">&larr; Back to Home</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Dark / Light Theme Toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+      }
+
+      // Scroll Reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => obs.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Pixel Portrait Subtle Talking Cadence on Story Page
+      const storyAvatar = document.getElementById('story-pixel-avatar');
+      if (storyAvatar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const idleSrc = 'assets/jaytech-ai-idle.png?v=2';
+        const talkSrc = 'assets/jaytech-ai-talk.png?v=2';
+        [idleSrc, talkSrc].forEach((s) => { const i = new Image(); i.src = s; });
+        let talking = true;
+        setInterval(() => {
+          talking = !talking;
+          storyAvatar.src = talking ? talkSrc : idleSrc;
+        }, 380);
+      }
+
+      // Cosmic Starfield + Cursor Glow (Matches Main Portfolio)
+      const canvas = document.getElementById('starfield');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let pointerX = window.innerWidth * 0.5;
+      let pointerY = window.innerHeight * 0.3;
+      let glowX = pointerX;
+      let glowY = pointerY;
+      let pointerActive = false;
+
+      window.addEventListener('mousemove', (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        pointerActive = true;
+      }, { passive: true });
+
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let width = 0;
+        let height = 0;
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(130, Math.max(55, Math.floor((width * height) / 15000)));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.45 + 0.35,
+            baseAlpha: Math.random() * 0.45 + 0.2,
+            speed: Math.random() * 0.015 + 0.004,
+            phase: Math.random() * Math.PI * 2,
+            vx: (Math.random() - 0.5) * 0.08,
+            vy: (Math.random() - 0.5) * 0.08,
+            tint: Math.random() > 0.72 ? '196, 181, 253' : '255, 255, 255'
+          }));
+        }
+
+        function animate(t) {
+          glowX += (pointerX - glowX) * 0.12;
+          glowY += (pointerY - glowY) * 0.12;
+          document.documentElement.style.setProperty('--cursor-x', `${glowX.toFixed(1)}px`);
+          document.documentElement.style.setProperty('--cursor-y', `${glowY.toFixed(1)}px`);
+
+          if (document.documentElement.classList.contains('dark')) {
+            ctx.clearRect(0, 0, width, height);
+            for (const s of stars) {
+              if (!prefersReducedMotion) {
+                s.x = (s.x + s.vx + width) % width;
+                s.y = (s.y + s.vy + height) % height;
+              }
+              const twinkle = 0.65 + 0.35 * Math.sin(t * s.speed * 0.06 + s.phase);
+              let alpha = s.baseAlpha * twinkle;
+              let radius = s.r;
+              if (pointerActive) {
+                const dist = Math.hypot(s.x - glowX, s.y - glowY);
+                if (dist < 150) {
+                  const boost = 1 - dist / 150;
+                  alpha = Math.min(1, alpha + boost * 0.55);
+                  radius += boost * 0.9;
+                }
+              }
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, radius, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+        requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+  <script src="ambient-audio.js?v=3"></script>
+</body>
+
+</html>
